@@ -130,10 +130,14 @@ function twMotion(comp){
         .then(function(){
           f.querySelectorAll('input,select,textarea').forEach(function(el){ if (el.name !== 'website') el.disabled = true; });
           if (btn) btn.textContent = 'Sent ✓';
+          var TPL = {'Boat rental waiver template': '/templates/boat-rental-waiver-template', 'Pre-season fleet checklist': '/templates/pre-season-fleet-checklist', 'Damage photo checklist': '/templates/damage-photo-checklist'};
+          if (msg && data.kind === 'download' && TPL[data.template]) { msg.style.color = '#1E6B45'; msg.innerHTML = 'Sent. <a href="' + TPL[data.template] + '" style="color:inherit;font-weight:700">Open it now →</a>'; return; }
           if (msg) { msg.style.color = '#1E6B45'; msg.textContent = data.kind === 'download' ? 'Thanks. We’ll email it to you shortly.' : data.kind === 'report' ? 'Thanks. We’ll email your report with the fixes for each line.' : 'Thanks. We got it and will reply within one business day.'; }
         })
         .catch(function(){
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
+          var TPL2 = {'Boat rental waiver template': '/templates/boat-rental-waiver-template', 'Pre-season fleet checklist': '/templates/pre-season-fleet-checklist', 'Damage photo checklist': '/templates/damage-photo-checklist'};
+          if (msg && data.kind === 'download' && TPL2[data.template]) { msg.style.color = '#C9D2DC'; msg.innerHTML = 'We couldn\u2019t email it right now. <a href="' + TPL2[data.template] + '" style="color:#fff;font-weight:700">Open it now →</a>'; return; }
           if (msg) { msg.style.color = '#C1121F'; msg.innerHTML = 'That didn\u2019t send. Please email us at <a href="mailto:info@tailwindbooking.com">info@tailwindbooking.com</a>.'; }
         });
     });
