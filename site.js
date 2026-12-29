@@ -109,7 +109,7 @@ function twMotion(comp){
       setT('[data-tw-v="reviews"]', reviews.toLocaleString('en-US')); setT('[data-tw-v="dmg"]', usd(dmg)); setT('[data-tw-v="cb"]', usd(cb)); setT('[data-tw-v="ads"]', usd(ads)); setT('[data-tw-v="ota"]', usd(ota));
       setT('[data-tw-d="reviews"]', 'About ' + trips.toLocaleString('en-US') + ' trips a year; roughly 3% of guests review on their own and about 13% when asked the same day.');
       if (document.querySelector('[data-tw-chips="ota"]')) setT('[data-tw-d="ota"]', Math.round(O * 100) + '% of bookings from travel sites; 1 in 5 would rebook direct; 25% commission.');
-      setT('[data-tw-total]', usd(dmg + cb + ads + ota)); setT('[data-tw-totalsub]', 'plus ' + reviews.toLocaleString('en-US') + ' lost reviews and 150+ of your hours');
+      setT('[data-tw-total]', usd(dmg + cb + ads + ota)); var top = Math.max(dmg, cb, ads, ota); [['dmg', dmg], ['cb', cb], ['ads', ads], ['ota', ota]].forEach(function(x){ var e = document.querySelector('[data-tw-bar="' + x[0] + '"]'); if (e) e.style.width = Math.max(4, Math.round(x[1] / top * 100)) + '%'; }); setT('[data-tw-totalsub]', 'plus ' + reviews.toLocaleString('en-US') + ' lost reviews and 150+ of your hours');
     };
     document.addEventListener('tw-chip', calc);
   }
