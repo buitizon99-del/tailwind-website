@@ -1,6 +1,6 @@
 # Tailwind Booking
 
-> Booking software with AI marketing built in, for marinas and boat, jet ski, UTV, tour, charter, hot air balloon and equipment rental companies. Built by Unica Buitizon, who runs Seas The Day Boat Rentals in Arizona.
+> Tailwind Booking is marketing-driven booking and operations software for marinas and boat, jet ski, UTV, tour and equipment rental companies. AI marketing is built in. Built by Unica Buitizon, who runs Seas The Day Boat Rentals in Arizona.
 
 Key facts:
 - Pricing: 6% per booking plus standard card processing. No monthly fee, no setup fee, no contract. The business chooses whether the guest pays the 6% at checkout.
@@ -45,9 +45,9 @@ Key facts:
 - [UTV & ATV Rental Software for Off-Road Outfitters](https://tailwindbooking.com/who-we-serve/utv-atv-rental-software): UTV and ATV rental software that makes damage charges stick, keeps machines serviced by engine hours and runs delivery and guided tours.
 
 ## Comparisons
-- [Tailwind vs Checkfront: Rental Software Comparison](https://tailwindbooking.com/compare/checkfront-alternative): Tailwind vs Checkfront for boat, jet ski and UTV rental companies: pricing, inspections, dispute packets, damage repairs and ad tracking compared side by…
-- [Tailwind vs FareHarbor: Rental Software Comparison](https://tailwindbooking.com/compare/fareharbor-alternative): Tailwind vs FareHarbor for boat, jet ski and UTV rental companies: pricing, inspections, dispute packets, damage repairs and ad tracking compared side by…
-- [Tailwind vs Peek Pro: Rental Software Comparison](https://tailwindbooking.com/compare/peek-pro-alternative): Tailwind vs Peek Pro for boat, jet ski and UTV rental companies: pricing, inspections, dispute packets, damage repairs and ad tracking compared side by side.
+- [Tailwind vs Checkfront: Rental Software Comparison](https://tailwindbooking.com/why-switch/checkfront-alternative): Tailwind vs Checkfront for boat, jet ski and UTV rental companies: pricing, inspections, dispute packets, damage repairs and ad tracking compared side by…
+- [Tailwind vs FareHarbor: Rental Software Comparison](https://tailwindbooking.com/why-switch/fareharbor-alternative): Tailwind vs FareHarbor for boat, jet ski and UTV rental companies: pricing, inspections, dispute packets, damage repairs and ad tracking compared side by…
+- [Tailwind vs Peek Pro: Rental Software Comparison](https://tailwindbooking.com/why-switch/peek-pro-alternative): Tailwind vs Peek Pro for boat, jet ski and UTV rental companies: pricing, inspections, dispute packets, damage repairs and ad tracking compared side by side.
 
 ## Guides
 - [How to Win a Boat Rental Chargeback (Evidence Checklist)](https://tailwindbooking.com/guides/boat-rental-chargebacks): How boat, jet ski and UTV rental companies win chargebacks and damage disputes: the four common types, the deadlines, the evidence that wins and how to write…
@@ -57,7 +57,7 @@ Key facts:
 - [Rental Business Guides, Templates & Tools](https://tailwindbooking.com/resources): Free guides, templates and tools for boat, jet ski and UTV rental companies: winning chargebacks, damage policies, pricing, reviews, repeat guests and…
 
 ## Company
-- [Boat & UTV Rental Booking Software with AI Marketing](https://tailwindbooking.com/): Tailwind is booking and operations software for marinas and boat, jet ski, UTV, tour and equipment rental companies.
+- [Boat & UTV Rental Booking Software with AI Marketing](https://tailwindbooking.com/): Tailwind Booking is marketing-driven booking and operations software for marinas and boat, jet ski, UTV, tour and equipment rental companies.
 - [About Tailwind Booking: Built by a Rental Operator](https://tailwindbooking.com/about): Tailwind Booking was built by the operator who grew two boats into a seven-figure rental company.
 - [Book a Free Demo of Tailwind Booking Rental Software](https://tailwindbooking.com/book-a-demo): Watch the 8-minute video, then book a free 30-minute demo. Live before your season, or no platform fees until you are. 8 launches a month.
 - [Contact Tailwind Booking | Talk to a Person](https://tailwindbooking.com/contact): Contact Tailwind Booking: book a demo, ask about switching, get support or join the Captain & Pro Network.

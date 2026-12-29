@@ -74,17 +74,17 @@
   },
   {
    "source": "/compare/fareharbor",
-   "destination": "/compare/fareharbor-alternative",
+   "destination": "/why-switch/fareharbor-alternative",
    "permanent": true
   },
   {
    "source": "/compare/peek",
-   "destination": "/compare/peek-pro-alternative",
+   "destination": "/why-switch/peek-pro-alternative",
    "permanent": true
   },
   {
    "source": "/compare/checkfront",
-   "destination": "/compare/checkfront-alternative",
+   "destination": "/why-switch/checkfront-alternative",
    "permanent": true
   },
   {
@@ -120,6 +120,21 @@
   {
    "source": "/networks/pros",
    "destination": "/networks/marine-mechanic-jobs",
+   "permanent": true
+  },
+  {
+   "source": "/compare/fareharbor-alternative",
+   "destination": "/why-switch/fareharbor-alternative",
+   "permanent": true
+  },
+  {
+   "source": "/compare/peek-pro-alternative",
+   "destination": "/why-switch/peek-pro-alternative",
+   "permanent": true
+  },
+  {
+   "source": "/compare/checkfront-alternative",
+   "destination": "/why-switch/checkfront-alternative",
    "permanent": true
   }
  ],
