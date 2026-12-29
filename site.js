@@ -122,8 +122,10 @@ function twMotion(comp){
       f.querySelectorAll('[name]').forEach(function(el){ data[el.name] = el.value; });
       var t = document.querySelector('[data-tw-title]'); if (t && data.kind === 'download') data.template = t.textContent.replace(/^Get\s*/, '').replace(/[“”]/g, '');
       var rep = document.querySelector('[data-tw-total]'); if (rep && data.kind === 'report') data.estimate = rep.textContent.trim();
-      var em = data.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email), ph = (data.phone || data.mobile_number || '').replace(/\D/g, '').length >= 7;
-      if (!em && !ph) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Please add your email or phone so we can reach you.'; } return; }
+      var em = data.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email), ph = (data.phone || data.mobile_number || '').replace(/\D/g, '').length >= 10;
+      if (!em && !ph) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Please add your email so we can reach you.'; } return; }
+      if (f.querySelector('[name="phone"][required]') && !ph) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Enter your 10-digit mobile number.'; } return; }
+      if (f.querySelector('[name="website_url"]') && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test((data.website_url || '').trim())) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Enter your business website, like yourbusiness.com.'; } return; }
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
       fetch('/api/demo', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || 'failed'); }); })
