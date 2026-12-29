@@ -132,6 +132,12 @@ function twMotion(comp){
           if (btn) btn.textContent = 'Sent ✓';
           var TPL = {'Boat rental waiver template': '/templates/boat-rental-waiver-template', 'Pre-season fleet checklist': '/templates/pre-season-fleet-checklist', 'Damage photo checklist': '/templates/damage-photo-checklist'};
           if (msg && data.kind === 'download' && TPL[data.template]) { msg.style.color = '#1E6B45'; msg.innerHTML = 'Sent. <a href="' + TPL[data.template] + '" style="color:inherit;font-weight:700">Open it now →</a>'; return; }
+          if (data.kind === 'demo' && document.querySelector('meta[name="tw-cal"]')) {
+            var cal = document.getElementById('pick-a-time');
+            if (msg) { msg.style.color = '#1E6B45'; msg.textContent = 'Got it. Now pick your time on the calendar.'; }
+            setTimeout(function(){ if (cal) cal.scrollIntoView({behavior: 'smooth'}); else location.href = '/book-a-demo#pick-a-time'; }, 700);
+            return;
+          }
           if (msg) { msg.style.color = '#1E6B45'; msg.textContent = data.kind === 'download' ? 'Thanks. We’ll email it to you shortly.' : data.kind === 'report' ? 'Thanks. We’ll email your report with the fixes for each line.' : 'Thanks. We got it and will reply within one business day.'; }
         })
         .catch(function(){
