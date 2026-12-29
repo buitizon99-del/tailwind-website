@@ -73,21 +73,64 @@ function twMotion(comp){
   chs.forEach(function(ch){ io.observe(ch); });
 })();
 
-/* demo and contact forms → /api/demo (emails info@tailwindbooking.com) */
+/* pickable chips, live calculators, website forms */
 (function(){
+  function dark(el){ var c = getComputedStyle(el).backgroundColor.match(/\d+/g); if (!c) return false; return (+c[0] + +c[1] + +c[2]) < 240 && (c[3] === undefined || +c[3] > 0); }
+  var groups = document.querySelectorAll('[data-tw-chips]');
+  groups.forEach(function(g){
+    var btns = Array.prototype.filter.call(g.children, function(b){ return b.tagName === 'BUTTON'; });
+    if (!btns.length) return;
+    var form = g.closest('form'), input = null, name = g.getAttribute('data-tw-chips');
+    var sel = btns.filter(dark)[0] || null;
+    if (form) { input = document.createElement('input'); input.type = 'hidden'; input.name = name; form.appendChild(input); }
+    btns.forEach(function(b){
+      b.setAttribute('aria-pressed', b === sel ? 'true' : 'false');
+      if (input && b === sel) input.value = b.textContent.trim();
+      b.addEventListener('click', function(){
+        if (b === sel) return;
+        if (sel) { var a = sel.getAttribute('style'); sel.setAttribute('style', b.getAttribute('style')); b.setAttribute('style', a); sel.setAttribute('aria-pressed', 'false'); }
+        else { b.style.background = '#0B1F33'; b.style.color = '#fff'; }
+        sel = b; b.setAttribute('aria-pressed', 'true');
+        if (input) input.value = b.textContent.trim();
+        if (name === 'template') { var t = document.querySelector('[data-tw-title] .sc-interp'); var bt = b.querySelector('b'); if (t && bt) t.textContent = bt.textContent; }
+        document.dispatchEvent(new CustomEvent('tw-chip', {detail: {name: name, value: b.textContent.trim()}}));
+      });
+    });
+  });
+  /* rental cost calculator (same formulas as the design) */
+  if (document.querySelector('[data-tw-total]')) {
+    var REV = {'$250k': 250000, '$500k': 500000, '$1M': 1000000, '$2M+': 2000000}, UNITS = {'5–10': 8, '11–20': 15, '21–40': 30, '40+': 60}, OTA = {'10%': .1, '25%': .25, '40%': .4, '60%': .6};
+    var pick = function(n, map, d){ var g = document.querySelector('[data-tw-chips="' + n + '"]'); if (!g) return d; var b = g.querySelector('[aria-pressed="true"]'); return b && map[b.textContent.trim()] !== undefined ? map[b.textContent.trim()] : d; };
+    var usd = function(n){ return '$' + Math.round(n).toLocaleString('en-US'); };
+    var setT = function(sel, t){ var e = document.querySelector(sel); if (!e) return; var x = e.querySelector('.sc-interp') || e; x.textContent = t; };
+    var calc = function(){
+      var R = pick('rev', REV, 500000), U = pick('units', UNITS, 15), O = pick('ota', OTA, .25);
+      var trips = Math.round(R / 400), dmg = U * 650, cb = R * .004, ads = R * .05 * .3, ota = R * O * .2 * .25, reviews = Math.round(trips * .1);
+      setT('[data-tw-v="reviews"]', reviews.toLocaleString('en-US')); setT('[data-tw-v="dmg"]', usd(dmg)); setT('[data-tw-v="cb"]', usd(cb)); setT('[data-tw-v="ads"]', usd(ads)); setT('[data-tw-v="ota"]', usd(ota));
+      setT('[data-tw-d="reviews"]', 'About ' + trips.toLocaleString('en-US') + ' trips a year; roughly 3% of guests review on their own and about 13% when asked the same day.');
+      if (document.querySelector('[data-tw-chips="ota"]')) setT('[data-tw-d="ota"]', Math.round(O * 100) + '% of bookings from travel sites; 1 in 5 would rebook direct; 25% commission.');
+      setT('[data-tw-total]', usd(dmg + cb + ads + ota)); setT('[data-tw-totalsub]', 'plus ' + reviews.toLocaleString('en-US') + ' lost reviews and 150+ of your hours');
+    };
+    document.addEventListener('tw-chip', calc);
+  }
+  /* forms → /api/demo (emails info@tailwindbooking.com) */
   document.querySelectorAll('form.tw-lead').forEach(function(f){
     f.addEventListener('submit', function(e){
       e.preventDefault();
       var btn = f.querySelector('button[type="submit"]'), msg = f.querySelector('.tw-lead-msg');
       var data = {kind: f.getAttribute('data-kind') || 'demo', page: location.pathname};
       f.querySelectorAll('[name]').forEach(function(el){ data[el.name] = el.value; });
+      var t = document.querySelector('[data-tw-title]'); if (t && data.kind === 'download') data.template = t.textContent.replace(/^Get\s*/, '').replace(/[“”]/g, '');
+      var rep = document.querySelector('[data-tw-total]'); if (rep && data.kind === 'report') data.estimate = rep.textContent.trim();
+      var em = data.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email), ph = (data.phone || data.mobile_number || '').replace(/\D/g, '').length >= 7;
+      if (!em && !ph) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Please add your email or phone so we can reach you.'; } return; }
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
       fetch('/api/demo', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || 'failed'); }); })
         .then(function(){
           f.querySelectorAll('input,select,textarea').forEach(function(el){ if (el.name !== 'website') el.disabled = true; });
           if (btn) btn.textContent = 'Sent ✓';
-          if (msg) { msg.style.color = '#1E6B45'; msg.textContent = 'Thanks. We got it and will reply within one business day.'; }
+          if (msg) { msg.style.color = '#1E6B45'; msg.textContent = data.kind === 'download' ? 'Thanks. We’ll email it to you shortly.' : data.kind === 'report' ? 'Thanks. We’ll email your report with the fixes for each line.' : 'Thanks. We got it and will reply within one business day.'; }
         })
         .catch(function(){
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }

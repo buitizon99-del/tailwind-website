@@ -1,6 +1,128 @@
 {
  "cleanUrls": true,
  "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/features/book",
+   "destination": "/features/online-booking",
+   "permanent": true
+  },
+  {
+   "source": "/features/launch",
+   "destination": "/features/dock-check-in",
+   "permanent": true
+  },
+  {
+   "source": "/features/return",
+   "destination": "/features/damage-tracking",
+   "permanent": true
+  },
+  {
+   "source": "/features/rebook",
+   "destination": "/features/repeat-bookings",
+   "permanent": true
+  },
+  {
+   "source": "/features/reviews-and-win-backs",
+   "destination": "/features/sales-tools",
+   "permanent": true
+  },
+  {
+   "source": "/features/damage-and-disputes",
+   "destination": "/features/dispute-packets",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/marinas",
+   "destination": "/who-we-serve/marina-rental-software",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/boat-rentals",
+   "destination": "/who-we-serve/boat-rental-software",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/jet-ski-rentals",
+   "destination": "/who-we-serve/jet-ski-rental-software",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/utv-atv-rentals",
+   "destination": "/who-we-serve/utv-atv-rental-software",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/charters",
+   "destination": "/who-we-serve/charter-booking-software",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/guided-tours",
+   "destination": "/who-we-serve/tour-booking-software",
+   "permanent": true
+  },
+  {
+   "source": "/who-we-serve/hot-air-balloons",
+   "destination": "/who-we-serve/hot-air-balloon-software",
+   "permanent": true
+  },
+  {
+   "source": "/cost-calculator",
+   "destination": "/rental-cost-calculator",
+   "permanent": true
+  },
+  {
+   "source": "/compare/fareharbor",
+   "destination": "/compare/fareharbor-alternative",
+   "permanent": true
+  },
+  {
+   "source": "/compare/peek",
+   "destination": "/compare/peek-pro-alternative",
+   "permanent": true
+  },
+  {
+   "source": "/compare/checkfront",
+   "destination": "/compare/checkfront-alternative",
+   "permanent": true
+  },
+  {
+   "source": "/guides/win-chargebacks",
+   "destination": "/guides/boat-rental-chargebacks",
+   "permanent": true
+  },
+  {
+   "source": "/guides/rental-inspections",
+   "destination": "/guides/rental-inspection-checklist",
+   "permanent": true
+  },
+  {
+   "source": "/guides/fill-weekdays",
+   "destination": "/guides/fill-slow-weekdays",
+   "permanent": true
+  },
+  {
+   "source": "/arizona",
+   "destination": "/arizona-rental-software",
+   "permanent": true
+  },
+  {
+   "source": "/lake-havasu",
+   "destination": "/lake-havasu-rental-software",
+   "permanent": true
+  },
+  {
+   "source": "/networks/captains",
+   "destination": "/networks/captain-jobs",
+   "permanent": true
+  },
+  {
+   "source": "/networks/pros",
+   "destination": "/networks/marine-mechanic-jobs",
+   "permanent": true
+  }
+ ],
  "headers": [
   {
    "source": "/img/(.*)",
