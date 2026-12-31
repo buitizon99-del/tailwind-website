@@ -13,7 +13,8 @@ Every published version gets a backup branch named `release/YYYY-MM-DD-NN-short-
 ## Published versions (newest first)
 | Backup branch | What changed |
 |---|---|
-| release/2026-12-28-07-free-templates | Free templates: waiver, pre-season fleet checklist, damage photo checklist. **Live now.** |
+| release/2026-12-30-08-email-signature-logo | Email signature logo file at /email/signature-logo.png (file only, no page changes). **Live now.** |
+| release/2026-12-28-07-free-templates | Free templates: waiver, pre-season fleet checklist, damage photo checklist |
 | release/2026-12-28-06-why-switch-menu | Why Switch dropdown with comparison pages; marketing-driven definition sentence |
 | release/2026-12-28-05-keyword-addresses-forms | Keyword page addresses with redirects; working calculators and forms |
 | release/2026-12-28-04-seo-setup | SEO/AEO/GEO setup: titles, descriptions, schema, llms.txt, robots, sitemap, 404 |
