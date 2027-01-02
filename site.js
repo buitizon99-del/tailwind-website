@@ -151,3 +151,49 @@ function twMotion(comp){
     });
   });
 })();
+
+/* tw-mobile-menu: hamburger + white sheet on phones */
+(function () {
+  var header = document.querySelector('header');
+  var nav = header && header.querySelector('nav[aria-label="Main"]');
+  if (!nav || header.querySelector('.tw-burger')) return;
+  var row = nav.parentElement;
+  var cta = document.createElement('a'); cta.className = 'tw-mcta'; cta.href = '/book-a-demo'; cta.textContent = 'Book a demo';
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tw-burger';
+  btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  row.appendChild(cta); row.appendChild(btn);
+  var sheet = document.createElement('div'); sheet.className = 'tw-sheet'; sheet.hidden = true;
+  sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', 'Menu');
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var html = '<div class="tw-sheet-top"><b>Menu</b><button type="button" class="tw-sheet-x" aria-label="Close menu">&times;</button></div>';
+  Array.prototype.forEach.call(nav.children, function (item) {
+    var top = item.tagName === 'A' ? item : item.querySelector(':scope > a');
+    if (!top) return;
+    var label = (top.firstChild && top.firstChild.textContent || top.textContent).trim();
+    if (/book a demo/i.test(label)) return;
+    var menu = item.querySelector('.tw-dd-menu');
+    if (menu) {
+      html += '<details><summary>' + esc(label) + '</summary><div>';
+      Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) {
+        var head = a.classList.contains('tw-mm-head');
+        var b = a.querySelector('b');
+        var text = head && b ? b.textContent : a.textContent.replace(/\s+/g, ' ').trim();
+        var dis = a.getAttribute('aria-disabled') === 'true';
+        html += '<a' + (head ? ' class="tw-sh-head"' : '') + ' href="' + esc(dis ? '#' : a.getAttribute('href')) + '"' + (dis ? ' aria-disabled="true" onclick="return false"' : '') + '>' + (dis ? esc(text.replace(/Coming soon/i, '')) + ' <span class="tw-soon">Coming soon</span>' : esc(text)) + '</a>';
+      });
+      html += '</div></details>';
+    } else {
+      html += '<a href="' + esc(top.getAttribute('href')) + '">' + esc(label) + '</a>';
+    }
+  });
+  html += '<a class="tw-sh-cta" href="/book-a-demo">Book a demo</a>';
+  sheet.innerHTML = html;
+  document.body.appendChild(sheet);
+  var open = function () { sheet.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'; sheet.querySelector('.tw-sheet-x').focus(); };
+  var close = function () { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; btn.focus(); };
+  btn.addEventListener('click', open);
+  sheet.querySelector('.tw-sheet-x').addEventListener('click', close);
+  sheet.addEventListener('click', function (e) { if (e.target.tagName === 'A' && e.target.getAttribute('href') !== '#') close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) close(); });
+})();

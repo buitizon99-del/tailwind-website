@@ -5,13 +5,56 @@
 h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:41.4px;line-height:1;margin:0 0 14px;text-transform:none}p{color:#8A796C;font-size:18px;margin:0 0 28px}
 a{display:inline-block;margin:0 8px;color:#FFF7EE}a.b{background:#FF5A1F;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:700}</style><style>
 /* automa-theme:start */
-html,body{background:#0F0A08}
+html{background:#0F0A08;overflow-x:clip}
+body{background:radial-gradient(ellipse 55% 45% at 88% 18%, rgba(255,104,42,.10), transparent 70%) fixed, radial-gradient(ellipse 50% 45% at 8% 82%, rgba(255,90,31,.08), transparent 70%) fixed, #0F0A08;overflow-x:clip}
 body{color:#F7EFE6;font-family:Manrope,sans-serif}
 h1,h2,h3{font-family:'Space Grotesk',Manrope,sans-serif;letter-spacing:-0.025em;font-weight:600}
 a{color:inherit}
 ::selection{background:#FF5A1F;color:#fff}
 h1,h2,h3{text-wrap:balance}
 .tw-paper{background-image:none!important}
+.tw-trail{display:none!important}
+.tw-leg > svg{display:none!important}
+.tw-paper-d,[class*="tw-paper-d"]{background-image:none!important}
+.tw-so .w{background:rgba(255,90,31,.12)!important;color:#FF8A5B!important}
+.tw-so .w svg,.tw-so .w *{color:#FF8A5B!important}
+nav[style*="sticky"],aside[style*="sticky"]{background:rgba(15,10,8,.92);backdrop-filter:blur(10px);border-radius:14px}
+.tw-burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,236,220,.16);background:rgba(255,236,220,.05);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer;padding:0;flex:none}
+.tw-burger span{display:block;width:18px;height:2px;background:#F7EFE6;border-radius:2px}
+.tw-mcta{display:none}
+.tw-sheet{position:fixed;inset:0;z-index:1000;background:#FFFFFF;color:#1C130E;overflow-y:auto;padding:14px 20px 40px;font-family:Manrope,sans-serif}
+.tw-sheet[hidden]{display:none}
+.tw-sheet-top{display:flex;align-items:center;justify-content:space-between;height:52px;margin-bottom:8px}
+.tw-sheet-top b{font-family:'Space Grotesk',Manrope,sans-serif;font-size:20px;letter-spacing:-.02em}
+.tw-sheet-x{width:44px;height:44px;border:0;border-radius:12px;background:#F4EFE8;font-size:26px;line-height:1;color:#1C130E;cursor:pointer}
+.tw-sheet a{display:block;padding:13px 4px;color:#1C130E;text-decoration:none;font-size:17px;font-weight:600;border-bottom:1px solid #F0EAE2}
+.tw-sheet details{border-bottom:1px solid #F0EAE2}
+.tw-sheet summary{list-style:none;cursor:pointer;padding:15px 4px;font-size:18px;font-weight:700;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.tw-sheet summary::-webkit-details-marker{display:none}
+.tw-sheet summary::after{content:'+';font-size:22px;color:#E0470F}
+.tw-sheet details[open] summary::after{content:'3'}
+.tw-sheet details a{font-size:16px;font-weight:500;padding:11px 12px;border:0;color:#3A2C24}
+.tw-sheet details a.tw-sh-head{font-weight:700;color:#E0470F;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:14px}
+.tw-sheet .tw-sh-cta{margin-top:22px;text-align:center;background:#FF5A1F;color:#fff;border-radius:999px;border:0;padding:15px}
+.tw-sheet .tw-soon{margin-left:6px}
+@media (max-width:900px){
+ header nav[aria-label="Main"]{display:none!important}
+ .tw-burger{display:flex}
+ .tw-mcta{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#FF5A1F;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none;margin-left:auto}
+ header{position:sticky;top:0;z-index:60;background:rgba(15,10,8,.9)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ header > div{padding:10px 16px!important;flex-wrap:nowrap!important;gap:10px!important}
+}
+@media (max-width:700px){
+ h1,h2,h3{width:auto!important;max-width:100%!important}
+ .ww-hand{position:static!important;transform:none!important;max-width:100%!important;margin:10px 0!important}
+ .vs-items,.vs-sum{max-width:100%!important;box-sizing:border-box}
+ .vs-offer,.vs-guar,.vs-founder,.vs-fit,.vs-book{grid-template-columns:minmax(0,1fr)!important}
+ footer a,.gt-more,.pl-link{display:inline-block;padding-top:10px;padding-bottom:10px}
+ [style*="position: sticky"]{position:static!important}
+ .tw-wordmark{font-size:27vw}
+ section[style*="padding: 104px 32px 210px"]{padding-bottom:72px!important}
+}
+.tw-fx.tw-edge{background-image:linear-gradient(to bottom, rgba(15,10,8,0), #0F0A08 85%)!important;top:-110px!important;height:112px!important}
 .tw-obj{position:absolute;top:10px;right:12px;width:88px;height:88px;object-fit:contain;pointer-events:none;z-index:1;filter:drop-shadow(0 16px 26px rgba(255,90,31,.28));animation:tw-float 7s ease-in-out infinite}
 
 .tw-hero-obj{display:block;width:150px;height:150px;margin:0 auto 8px;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(255,90,31,.35));animation:tw-float 8s ease-in-out infinite;pointer-events:none}
@@ -21,5 +64,5 @@ h1,h2,h3{text-wrap:balance}
 .tw-wordmark{display:block;font-family:'Space Grotesk',Manrope,sans-serif;font-weight:600;letter-spacing:-.05em;line-height:.82;color:#FF5A1F;font-size:clamp(88px,19vw,300px);margin:24px 0 8px;user-select:none}
 /* automa-theme:end */
 </style></head>
-<body style="background-color: #0F0A08; color: #F7EFE6;"><div style="color: #FFF7EE;"><h1 style="color: #FFF7EE;">This page drifted off.</h1><p style="color: #8A796C;">The page you wanted isn’t here. Try one of these instead.</p>
-<a class="b" href="/" style="background-color: #FF5A1F; color: #FFF7EE;">Go to the homepage</a><a href="/features" style="color: #FFF7EE;">Features</a><a href="/book-a-demo" style="color: #FFF7EE;">Book a demo</a></div></body></html>
+<body style="color: #F7EFE6;"><div style="color: #FFF7EE;"><h1 style="color: #FFF7EE;">This page drifted off.</h1><p style="color: #8A796C;">The page you wanted isn’t here. Try one of these instead.</p>
+<a class="b" href="/" style="background-color: #FF5A1F; color: #1C130E;">Go to the homepage</a><a href="/features" style="color: #FFF7EE;">Features</a><a href="/book-a-demo" style="color: #FFF7EE;">Book a demo</a></div></body></html>
