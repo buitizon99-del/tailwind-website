@@ -89,7 +89,7 @@ function twMotion(comp){
       b.addEventListener('click', function(){
         if (b === sel) return;
         if (sel) { var a = sel.getAttribute('style'); sel.setAttribute('style', b.getAttribute('style')); b.setAttribute('style', a); sel.setAttribute('aria-pressed', 'false'); }
-        else { b.style.background = '#0B1F33'; b.style.color = '#fff'; }
+        else { b.style.background = '#F7EFE6'; b.style.color = '#fff'; }
         sel = b; b.setAttribute('aria-pressed', 'true');
         if (input) input.value = b.textContent.trim();
         if (name === 'template') { var t = document.querySelector('[data-tw-title] .sc-interp'); var bt = b.querySelector('b'); if (t && bt) t.textContent = bt.textContent; }
@@ -123,9 +123,9 @@ function twMotion(comp){
       var t = document.querySelector('[data-tw-title]'); if (t && data.kind === 'download') data.template = t.textContent.replace(/^Get\s*/, '').replace(/[“”]/g, '');
       var rep = document.querySelector('[data-tw-total]'); if (rep && data.kind === 'report') data.estimate = rep.textContent.trim();
       var em = data.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email), ph = (data.phone || data.mobile_number || '').replace(/\D/g, '').length >= 10;
-      if (!em && !ph) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Please add your email so we can reach you.'; } return; }
-      if (f.querySelector('[name="phone"][required]') && !ph) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Enter your 10-digit mobile number.'; } return; }
-      if (f.querySelector('[name="website_url"]') && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test((data.website_url || '').trim())) { if (msg) { msg.style.color = '#C1121F'; msg.textContent = 'Enter your business website, like yourbusiness.com.'; } return; }
+      if (!em && !ph) { if (msg) { msg.style.color = '#FF5A1F'; msg.textContent = 'Please add your email so we can reach you.'; } return; }
+      if (f.querySelector('[name="phone"][required]') && !ph) { if (msg) { msg.style.color = '#FF5A1F'; msg.textContent = 'Enter your 10-digit mobile number.'; } return; }
+      if (f.querySelector('[name="website_url"]') && !/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test((data.website_url || '').trim())) { if (msg) { msg.style.color = '#FF5A1F'; msg.textContent = 'Enter your business website, like yourbusiness.com.'; } return; }
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
       fetch('/api/demo', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
         .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok || !j.ok) throw new Error(j.error || 'failed'); }); })
@@ -145,8 +145,8 @@ function twMotion(comp){
         .catch(function(){
           if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
           var TPL2 = {'Boat rental waiver template': '/templates/boat-rental-waiver-template', 'Pre-season fleet checklist': '/templates/pre-season-fleet-checklist', 'Damage photo checklist': '/templates/damage-photo-checklist'};
-          if (msg && data.kind === 'download' && TPL2[data.template]) { msg.style.color = '#C9D2DC'; msg.innerHTML = 'We couldn\u2019t email it right now. <a href="' + TPL2[data.template] + '" style="color:#fff;font-weight:700">Open it now →</a>'; return; }
-          if (msg) { msg.style.color = '#C1121F'; msg.innerHTML = 'That didn\u2019t send. Please email us at <a href="mailto:info@tailwindbooking.com">info@tailwindbooking.com</a>.'; }
+          if (msg && data.kind === 'download' && TPL2[data.template]) { msg.style.color = '#B8A899'; msg.innerHTML = 'We couldn\u2019t email it right now. <a href="' + TPL2[data.template] + '" style="color:#fff;font-weight:700">Open it now →</a>'; return; }
+          if (msg) { msg.style.color = '#FF5A1F'; msg.innerHTML = 'That didn\u2019t send. Please email us at <a href="mailto:info@tailwindbooking.com">info@tailwindbooking.com</a>.'; }
         });
     });
   });
