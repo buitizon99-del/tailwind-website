@@ -12,6 +12,12 @@ a{color:inherit}
 ::selection{background:#FF5A1F;color:#fff}
 h1,h2,h3{text-wrap:balance}
 .tw-paper{background-image:none!important}
+.tw-obj{position:absolute;top:10px;right:12px;width:88px;height:88px;object-fit:contain;pointer-events:none;z-index:1;filter:drop-shadow(0 16px 26px rgba(255,90,31,.28));animation:tw-float 7s ease-in-out infinite}
+
+.tw-hero-obj{display:block;width:150px;height:150px;margin:0 auto 8px;object-fit:contain;filter:drop-shadow(0 24px 40px rgba(255,90,31,.35));animation:tw-float 8s ease-in-out infinite;pointer-events:none}
+@keyframes tw-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.tw-obj,.tw-hero-obj{animation:none}}
+@media (max-width:640px){.tw-obj{width:68px;height:68px}}
 .tw-wordmark{display:block;font-family:'Space Grotesk',Manrope,sans-serif;font-weight:600;letter-spacing:-.05em;line-height:.82;color:#FF5A1F;font-size:clamp(88px,19vw,300px);margin:24px 0 8px;user-select:none}
 /* automa-theme:end */
 </style></head>
